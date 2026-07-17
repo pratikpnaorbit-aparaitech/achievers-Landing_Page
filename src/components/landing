@@ -1,0 +1,9 @@
+function Landing() {
+  return (
+    <>
+      <h1>Achievers Academy</h1>
+    </>
+  );
+}
+
+export default Landing;
