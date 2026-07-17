@@ -80,10 +80,10 @@ a {
   }
 
   100% {
-    width: 135px;
+    width: 72px;
     transform: translate(
-      calc(-50vw + 112px),
-      calc(-50vh + 74px)
+      calc(-50vw + 104px),
+      calc(-50vh + 41px)
     );
     opacity: 1;
   }
@@ -115,7 +115,7 @@ a {
 .website-visible {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: none;
 }
 
 /* Top header */
@@ -1215,11 +1215,11 @@ a {
 }
 
 .navbar-container {
-  width: min(1420px, 94%) !important;
-  height: 88px;
-  min-height: 88px !important;
+  width: min(1320px, 92%) !important;
+  height: 82px;
+  min-height: 82px !important;
   margin: 0 auto;
-  padding: 0 18px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -1227,12 +1227,12 @@ a {
 }
 
 .brand {
-  height: 88px;
+  height: 82px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-right: 45px;
+  margin-right: clamp(32px, 4vw, 64px);
   text-decoration: none;
 }
 
@@ -1245,8 +1245,8 @@ a {
 }
 
 .navbar-logo {
-  width: 125px;
-  height: 76px;
+  width: 88px;
+  height: 68px;
   object-fit: contain;
   display: block;
 }
@@ -1255,8 +1255,8 @@ a {
   margin-left: auto !important;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 34px;
+  justify-content: space-evenly;
+  gap: 0;
 }
 
 .nav-links a {
@@ -1264,18 +1264,22 @@ a {
 }
 
 .login-btn {
-  margin-left: 2px;
+  margin-left: 0;
 }
 
 main {
-  padding-top: 88px;
+  padding-top: 82px;
+}
+
+main section[id] {
+  scroll-margin-top: 82px;
 }
 
 .menu-button {
   margin-left: auto;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 950px) {
   .navbar-container {
     width: 94% !important;
     height: 76px;
@@ -1290,16 +1294,33 @@ main {
 
   .brand-logo-space,
   .navbar-logo {
-    width: 100px;
-    height: 64px;
+    width: 76px;
+    height: 58px;
   }
 
   main {
     padding-top: 76px;
   }
 
+  main section[id] {
+    scroll-margin-top: 76px;
+  }
+
   .nav-links {
+    top: 76px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     margin-left: 0 !important;
+  }
+
+  .nav-links.nav-open {
+    display: flex;
+  }
+
+  .login-btn {
+    margin-left: 0;
   }
 }
 
