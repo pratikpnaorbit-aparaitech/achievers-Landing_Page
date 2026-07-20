@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import {
   FaBars,
   FaTimes,
@@ -90,9 +90,7 @@ function Landing() {
                 Contact
               </a>
 
-              <button className="login-btn" type="button">
-                Login
-              </button>
+              <a href="/login" className="login-btn" onClick={closeMenu}>Login</a>
             </nav>
           </div>
         </header>
@@ -101,7 +99,7 @@ function Landing() {
           {/* Hero Section */}
           <section className="hero" id="home">
             <div className="hero-content">
-              <p className="hero-badge">Admissions Open for 2026â€“27</p>
+              <p className="hero-badge">Admissions Open for 2026Ã¢â‚¬â€œ27</p>
 
               <h1>
                 Learn Today.
@@ -250,8 +248,8 @@ function Landing() {
                 <h3>MHT-CET</h3>
 
 <div className="course-meta">
-  <span>⏳ 2 Year Program</span>
-  <span>📘 PCM + PCB</span>
+  <span>â³ 2 Year Program</span>
+  <span>ðŸ“˜ PCM + PCB</span>
 </div>
 
                 <p>
@@ -260,10 +258,10 @@ function Landing() {
                 </p>
 
                 <ul className="course-features">
-  <li>✔ Weekly Mock Tests</li>
-  <li>✔ Personal Mentoring</li>
-  <li>✔ Doubt Solving Sessions</li>
-  <li>✔ Performance Analysis</li>
+  <li>âœ” Weekly Mock Tests</li>
+  <li>âœ” Personal Mentoring</li>
+  <li>âœ” Doubt Solving Sessions</li>
+  <li>âœ” Performance Analysis</li>
 </ul>
 
 <a href="#contact" className="course-btn">
@@ -281,8 +279,8 @@ function Landing() {
                 <h3>NEET</h3>
 
 <div className="course-meta">
-  <span>⏳ 2 Year Program</span>
-  <span>🧬 PCB</span>
+  <span>â³ 2 Year Program</span>
+  <span>ðŸ§¬ PCB</span>
 </div>
 
                 <p>
@@ -291,10 +289,10 @@ function Landing() {
                 </p>
 
                 <ul className="course-features">
-  <li>✔ Weekly Mock Tests</li>
-  <li>✔ Personal Mentoring</li>
-  <li>✔ Doubt Solving Sessions</li>
-  <li>✔ Performance Analysis</li>
+  <li>âœ” Weekly Mock Tests</li>
+  <li>âœ” Personal Mentoring</li>
+  <li>âœ” Doubt Solving Sessions</li>
+  <li>âœ” Performance Analysis</li>
 </ul>
 
 <a href="#contact" className="course-btn">
@@ -310,8 +308,8 @@ function Landing() {
                 <h3>JEE</h3>
 
 <div className="course-meta">
-  <span>⏳ 2 Year Program</span>
-  <span>📐 PCM</span>
+  <span>â³ 2 Year Program</span>
+  <span>ðŸ“ PCM</span>
 </div>
 
                 <p>
@@ -320,10 +318,10 @@ function Landing() {
                 </p>
 
                 <ul className="course-features">
-  <li>✔ Weekly Mock Tests</li>
-  <li>✔ Personal Mentoring</li>
-  <li>✔ Doubt Solving Sessions</li>
-  <li>✔ Performance Analysis</li>
+  <li>âœ” Weekly Mock Tests</li>
+  <li>âœ” Personal Mentoring</li>
+  <li>âœ” Doubt Solving Sessions</li>
+  <li>âœ” Performance Analysis</li>
 </ul>
 
 <a href="#contact" className="course-btn">
@@ -502,7 +500,7 @@ function Landing() {
           </div>
 
           <div className="footer-bottom">
-            Â© 2026 Achievers Academy. All rights reserved.
+            Ã‚Â© 2026 Achievers Academy. All rights reserved.
           </div>
         </footer>
       </div>
@@ -511,6 +509,7 @@ function Landing() {
 }
 
 export default Landing;
+
 
 
 

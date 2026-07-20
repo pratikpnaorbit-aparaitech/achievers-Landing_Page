@@ -1,0 +1,63 @@
+.attendance-page{
+  min-height:100vh;
+  padding:40px;
+  background:#f5f7fb;
+  font-family:Arial,sans-serif;
+}
+
+.back-btn{
+  text-decoration:none;
+  color:#0d6efd;
+  font-weight:600;
+}
+
+.attendance-page h1{
+  margin:20px 0;
+  color:#1f2937;
+}
+
+.attendance-card{
+  width:260px;
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 5px 15px rgba(0,0,0,.08);
+  margin-bottom:30px;
+}
+
+.attendance-card h2{
+  margin:0;
+  font-size:18px;
+  color:#555;
+}
+
+.attendance-card h1{
+  margin-top:10px;
+  color:#16a34a;
+  font-size:40px;
+}
+
+.attendance-table{
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.attendance-table th,
+.attendance-table td{
+  padding:16px;
+  text-align:left;
+  border-bottom:1px solid #eee;
+}
+
+.attendance-table th{
+  background:#0d6efd;
+  color:white;
+}
+
+.attendance-table tr:hover{
+  background:#f9fafb;
+}
