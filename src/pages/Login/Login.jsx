@@ -1,4 +1,5 @@
-import { useState } from "react";
+﻿import { useState } from "react";
+import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 import {
   FaEnvelope,
@@ -21,16 +22,21 @@ function Login() {
 
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
 
-    if (
-      email === "student@achievers.com" &&
-      password === "123456"
-    ) {
+    try {
+      const response = await axios.post("http://127.0.0.1:8000/api/login/", {
+        username: email,
+        password: password,
+      });
+
+      localStorage.setItem("access", response.data.access);
+      localStorage.setItem("refresh", response.data.refresh);
+
       navigate("/student");
-    } else {
-      alert("Invalid Email or Password");
+    } catch (error) {
+      alert("Invalid Username or Password");
     }
   };
 
@@ -57,14 +63,14 @@ function Login() {
 
         <form className="login-form" onSubmit={handleLogin}>
 
-          <label>Email Address</label>
+          <label>Username</label>
 
           <div className="input-box">
             <FaEnvelope />
 
             <input
-              type="email"
-              placeholder="Enter your email"
+              type="text"
+              placeholder="Enter your username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
@@ -145,3 +151,6 @@ function Login() {
 }
 
 export default Login;
+
+
+

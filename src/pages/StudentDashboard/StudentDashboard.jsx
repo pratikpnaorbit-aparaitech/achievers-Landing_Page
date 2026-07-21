@@ -12,6 +12,8 @@ import "./StudentDashboard.css";
 
 function StudentDashboard() {
 
+  const navigate = useNavigate();
+
   const handleLogout = () => {
     navigate("/login");
   };
@@ -36,7 +38,7 @@ function StudentDashboard() {
             My Courses
           </button>
 
-          <button>
+          <button onClick={() => navigate("/attendance")}>
             <FaClipboardCheck />
             Attendance
           </button>
@@ -169,6 +171,11 @@ function StudentDashboard() {
   );
 }
 export default StudentDashboard;
+
+
+
+
+
 
 
 
