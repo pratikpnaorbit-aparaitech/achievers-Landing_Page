@@ -38,7 +38,7 @@ function StudentDashboard() {
             My Courses
           </button>
 
-          <button onClick={() => navigate("/attendance")}>
+          <button>
             <FaClipboardCheck />
             Attendance
           </button>
@@ -71,7 +71,7 @@ function StudentDashboard() {
         <section className="welcome-card">
           <div>
             <p>Achievers Academy</p>
-            <h2>Hello, Student ðŸ‘‹</h2>
+            <h2>Hello, Student</h2>
             <span>
               Continue learning and track your academic progress.
             </span>
@@ -171,10 +171,6 @@ function StudentDashboard() {
   );
 }
 export default StudentDashboard;
-
-
-
-
 
 
 

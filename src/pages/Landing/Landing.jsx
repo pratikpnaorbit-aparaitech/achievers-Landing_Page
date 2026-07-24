@@ -32,15 +32,13 @@ function Landing() {
   return (
     <div className="website">
       {/* Logo Splash Animation */}
-      {!showWebsite && (
-        <div className="splash-screen">
-          <img
-            src={logo}
-            alt="Achievers Academy Logo"
-            className="splash-logo"
-          />
-        </div>
-      )}
+      <div className="splash-screen">
+        <img
+          src={logo}
+          alt="Achievers Academy Logo"
+          className="splash-logo"
+        />
+      </div>
 
       {/* Main Landing Page */}
       <div className={`main-website ${showWebsite ? "website-visible" : ""}`}>
@@ -90,7 +88,7 @@ function Landing() {
                 Contact
               </a>
 
-              <a href="/login" className="login-btn" onClick={closeMenu}>Login</a>
+              <a href="/login" className="login-btn" onClick={closeMenu}> Login  </a>
             </nav>
           </div>
         </header>
@@ -99,8 +97,7 @@ function Landing() {
           {/* Hero Section */}
           <section className="hero" id="home">
             <div className="hero-content">
-              <p className="hero-badge">Admissions Open for 2026Ã¢â‚¬â€œ27</p>
-
+              <p className="hero-badge">Admissions Open for 2026-27</p>
               <h1>
                 Learn Today.
                 <span> Achieve Tomorrow.</span>
@@ -248,8 +245,8 @@ function Landing() {
                 <h3>MHT-CET</h3>
 
 <div className="course-meta">
-  <span>â³ 2 Year Program</span>
-  <span>ðŸ“˜ PCM + PCB</span>
+  <span> 2 Year Program</span>
+  <span> PCM + PCB</span>
 </div>
 
                 <p>
@@ -258,10 +255,10 @@ function Landing() {
                 </p>
 
                 <ul className="course-features">
-  <li>âœ” Weekly Mock Tests</li>
-  <li>âœ” Personal Mentoring</li>
-  <li>âœ” Doubt Solving Sessions</li>
-  <li>âœ” Performance Analysis</li>
+  <li> Weekly Mock Tests</li>
+  <li> Personal Mentoring</li>
+  <li> Doubt Solving Sessions</li>
+  <li> Performance Analysis</li>
 </ul>
 
 <a href="#contact" className="course-btn">
@@ -279,8 +276,8 @@ function Landing() {
                 <h3>NEET</h3>
 
 <div className="course-meta">
-  <span>â³ 2 Year Program</span>
-  <span>ðŸ§¬ PCB</span>
+  <span>2 Year Program</span>
+  <span> PCB</span>
 </div>
 
                 <p>
@@ -289,10 +286,10 @@ function Landing() {
                 </p>
 
                 <ul className="course-features">
-  <li>âœ” Weekly Mock Tests</li>
-  <li>âœ” Personal Mentoring</li>
-  <li>âœ” Doubt Solving Sessions</li>
-  <li>âœ” Performance Analysis</li>
+  <li> Weekly Mock Tests</li>
+  <li> Personal Mentoring</li>
+  <li> Doubt Solving Sessions</li>
+  <li> Performance Analysis</li>
 </ul>
 
 <a href="#contact" className="course-btn">
@@ -308,8 +305,8 @@ function Landing() {
                 <h3>JEE</h3>
 
 <div className="course-meta">
-  <span>â³ 2 Year Program</span>
-  <span>ðŸ“ PCM</span>
+  <span> 2 Year Program</span>
+  <span> PCM</span>
 </div>
 
                 <p>
@@ -318,10 +315,10 @@ function Landing() {
                 </p>
 
                 <ul className="course-features">
-  <li>âœ” Weekly Mock Tests</li>
-  <li>âœ” Personal Mentoring</li>
-  <li>âœ” Doubt Solving Sessions</li>
-  <li>âœ” Performance Analysis</li>
+  <li> Weekly Mock Tests</li>
+  <li> Personal Mentoring</li>
+  <li> Doubt Solving Sessions</li>
+  <li> Performance Analysis</li>
 </ul>
 
 <a href="#contact" className="course-btn">
@@ -374,19 +371,19 @@ function Landing() {
           <section className="achievement-section" id="achievements">
             <div className="achievement-grid">
               <div>
-                <strong>5000+</strong>`r`n                <span>Students Mentored</span>
+                <strong>5000+</strong>                <span>Students Mentored</span>
               </div>
 
               <div>
-                <strong>50+</strong>`r`n                <span>Expert Faculty</span>
+                <strong>50+</strong>              <span>Expert Faculty</span>
               </div>
 
               <div>
-                <strong>98%</strong>`r`n                <span>Success Rate</span>
+                <strong>98%</strong>             <span>Success Rate</span>
               </div>
 
               <div>
-                <strong>15+</strong>`r`n                <span>Years of Excellence</span>
+                <strong>15+</strong>Ã‚Â© 2026 Achievers Academy. All rights reserved.             <span>Years of Excellence</span>
               </div>
             </div>
           </section>
@@ -500,7 +497,7 @@ function Landing() {
           </div>
 
           <div className="footer-bottom">
-            Ã‚Â© 2026 Achievers Academy. All rights reserved.
+            2026 Achievers Academy. All rights reserved.
           </div>
         </footer>
       </div>
