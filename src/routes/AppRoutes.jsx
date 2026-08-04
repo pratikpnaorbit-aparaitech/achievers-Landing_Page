@@ -1,3 +1,4 @@
+<Route path="/super-admin-dashboard" element={<SuperAdminDashboard />} />
 import { Routes, Route } from "react-router-dom";
 
 function Home() {
