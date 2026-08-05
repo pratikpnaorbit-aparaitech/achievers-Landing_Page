@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:client": "vite",
+    "dev:server": "npm --prefix backend run dev",
+    "start:server": "npm --prefix backend start",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"

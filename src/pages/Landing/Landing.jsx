@@ -10,12 +10,46 @@ import {
   FaUserGraduate,
   FaAward,
 } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 import logo from "../../assets/achievers-logo.png";
+import { api, messageFromError } from "../../config/api";
+
+const fallbackFaculty = [
+  {
+    id: "mathematics",
+    name: "Mathematics Faculty",
+    subjects: ["Mathematics"],
+    experienceYears: 8,
+  },
+  {
+    id: "science",
+    name: "Science Faculty",
+    subjects: ["Physics", "Chemistry"],
+    experienceYears: 7,
+  },
+  {
+    id: "biology",
+    name: "Biology Faculty",
+    subjects: ["Biology"],
+    experienceYears: 6,
+  },
+];
 
 function Landing() {
+  const navigate = useNavigate();
   const [showWebsite, setShowWebsite] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [faculty, setFaculty] = useState(fallbackFaculty);
+  const [enquiry, setEnquiry] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    course: "",
+    message: "",
+  });
+  const [enquiryStatus, setEnquiryStatus] = useState("");
+  const [enquirySubmitting, setEnquirySubmitting] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -25,8 +59,42 @@ function Landing() {
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    api
+      .get("/public/faculty")
+      .then(({ data }) => {
+        if (data.faculty?.length) setFaculty(data.faculty);
+      })
+      .catch(() => {});
+  }, []);
+
   const closeMenu = () => {
     setMenuOpen(false);
+  };
+
+  const updateEnquiry = (field, value) => {
+    setEnquiry((current) => ({ ...current, [field]: value }));
+  };
+
+  const submitEnquiry = async (event) => {
+    event.preventDefault();
+    setEnquirySubmitting(true);
+    setEnquiryStatus("");
+    try {
+      const { data } = await api.post("/public/enquiries", enquiry);
+      setEnquiryStatus(data.message);
+      setEnquiry({
+        name: "",
+        phone: "",
+        email: "",
+        course: "",
+        message: "",
+      });
+    } catch (error) {
+      setEnquiryStatus(messageFromError(error, "Enquiry could not be submitted."));
+    } finally {
+      setEnquirySubmitting(false);
+    }
   };
 
   return (
@@ -60,7 +128,8 @@ function Landing() {
               className="menu-button"
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Open navigation menu"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={menuOpen}
             >
               {menuOpen ? <FaTimes /> : <FaBars />}
             </button>
@@ -90,7 +159,14 @@ function Landing() {
                 Contact
               </a>
 
-              <button className="login-btn" type="button">
+              <button
+                className="login-btn"
+                type="button"
+                onClick={() => {
+                  closeMenu();
+                  navigate("/login");
+                }}
+              >
                 Login
               </button>
             </nav>
@@ -101,7 +177,7 @@ function Landing() {
           {/* Hero Section */}
           <section className="hero" id="home">
             <div className="hero-content">
-              <p className="hero-badge">Admissions Open for 2026â€“27</p>
+              <p className="hero-badge">Admissions Open for 2026–27</p>
 
               <h1>
                 Learn Today.
@@ -349,26 +425,24 @@ function Landing() {
             </div>
 
             <div className="faculty-grid">
-              <article className="faculty-card">
-                <div className="faculty-avatar">A</div>
-                <h3>Faculty Name</h3>
-                <p>Mathematics Expert</p>
-                <span>8+ Years Experience</span>
-              </article>
-
-              <article className="faculty-card">
-                <div className="faculty-avatar">B</div>
-                <h3>Faculty Name</h3>
-                <p>Science Expert</p>
-                <span>7+ Years Experience</span>
-              </article>
-
-              <article className="faculty-card">
-                <div className="faculty-avatar">C</div>
-                <h3>Faculty Name</h3>
-                <p>English Expert</p>
-                <span>6+ Years Experience</span>
-              </article>
+              {faculty.slice(0, 6).map((teacher) => (
+                <article className="faculty-card" key={teacher.id}>
+                  <div className="faculty-avatar">
+                    {teacher.name?.charAt(0)?.toUpperCase() || "A"}
+                  </div>
+                  <h3>{teacher.name}</h3>
+                  <p>
+                    {teacher.subjects?.length
+                      ? `${teacher.subjects.join(" & ")} Faculty`
+                      : "Expert Faculty"}
+                  </p>
+                  <span>
+                    {teacher.experienceYears
+                      ? `${teacher.experienceYears}+ Years Experience`
+                      : teacher.qualification || "Achievers Academy"}
+                  </span>
+                </article>
+              ))}
             </div>
           </section>
 
@@ -376,19 +450,23 @@ function Landing() {
           <section className="achievement-section" id="achievements">
             <div className="achievement-grid">
               <div>
-                <strong>5000+</strong>`r`n                <span>Students Mentored</span>
+                <strong>5000+</strong>
+                <span>Students Mentored</span>
               </div>
 
               <div>
-                <strong>50+</strong>`r`n                <span>Expert Faculty</span>
+                <strong>50+</strong>
+                <span>Expert Faculty</span>
               </div>
 
               <div>
-                <strong>98%</strong>`r`n                <span>Success Rate</span>
+                <strong>98%</strong>
+                <span>Success Rate</span>
               </div>
 
               <div>
-                <strong>15+</strong>`r`n                <span>Years of Excellence</span>
+                <strong>15+</strong>
+                <span>Years of Excellence</span>
               </div>
             </div>
           </section>
@@ -439,19 +517,41 @@ function Landing() {
                 </div>
               </div>
 
-              <form
-                className="contact-form"
-                onSubmit={(event) => event.preventDefault()}
-              >
+              <form className="contact-form" onSubmit={submitEnquiry}>
+                {enquiryStatus && (
+                  <div className="enquiry-form-status" role="status">
+                    {enquiryStatus}
+                  </div>
+                )}
                 <div className="input-row">
-                  <input type="text" placeholder="Student Name" required />
-                  <input type="tel" placeholder="Mobile Number" required />
+                  <input
+                    type="text"
+                    placeholder="Student Name"
+                    value={enquiry.name}
+                    onChange={(event) => updateEnquiry("name", event.target.value)}
+                    required
+                  />
+                  <input
+                    type="tel"
+                    placeholder="Mobile Number"
+                    value={enquiry.phone}
+                    onChange={(event) => updateEnquiry("phone", event.target.value)}
+                    required
+                  />
                 </div>
 
                 <div className="input-row">
-                  <input type="email" placeholder="Email Address" />
-                  <select defaultValue="">
-                    <option value="" disabled>
+                  <input
+                    type="email"
+                    placeholder="Email Address"
+                    value={enquiry.email}
+                    onChange={(event) => updateEnquiry("email", event.target.value)}
+                  />
+                  <select
+                    value={enquiry.course}
+                    onChange={(event) => updateEnquiry("course", event.target.value)}
+                  >
+                    <option value="">
                       Select Course
                     </option>
                     <option>MHT-CET</option>
@@ -463,10 +563,16 @@ function Landing() {
                 <textarea
                   rows="5"
                   placeholder="Write your message"
+                  value={enquiry.message}
+                  onChange={(event) => updateEnquiry("message", event.target.value)}
                 ></textarea>
 
-                <button type="submit" className="primary-btn form-submit-btn">
-                  Submit Enquiry
+                <button
+                  type="submit"
+                  className="primary-btn form-submit-btn"
+                  disabled={enquirySubmitting}
+                >
+                  {enquirySubmitting ? "Submitting..." : "Submit Enquiry"}
                 </button>
               </form>
             </div>
@@ -502,7 +608,7 @@ function Landing() {
           </div>
 
           <div className="footer-bottom">
-            Â© 2026 Achievers Academy. All rights reserved.
+            © 2026 Achievers Academy. All rights reserved.
           </div>
         </footer>
       </div>

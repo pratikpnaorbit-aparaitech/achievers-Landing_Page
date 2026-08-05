@@ -1,8 +1,8 @@
 import "./App.css";
-import Landing from "./pages/Landing/Landing";
+import AppRoutes from "./routes/AppRoutes";
 
 function App() {
-  return <Landing />;
+  return <AppRoutes />;
 }
 
 export default App;
